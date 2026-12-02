@@ -1,0 +1,13 @@
+{
+  "name": "frame-relay-wan-project",
+  "version": "1.0.0",
+  "description": "Frame Relay WAN Configuration educational website with real-time LAN communication via Express and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

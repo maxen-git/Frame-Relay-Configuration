@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame Relay WAN Configuration | CN Mini-Project</title>
+  <meta name="description" content="Interactive educational showcase of Frame Relay WAN Configuration using a Hub-and-Spoke topology with PVCs and DLCIs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>FrameRelay<span class="accent-text">WAN</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#concepts">Concepts</a></li>
+        <li><a href="#topology">Topology</a></li>
+        <li><a href="#connect">Connect Systems</a></li>
+        <li><a href="#cli">CLI Explorer</a></li>
+        <li><a href="#addressing">IP &amp; DLCI</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#project-info">Project Info</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <!-- Subtle Animated Network Background -->
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="hero-network-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <g class="bg-links" stroke="url(#lineGrad)" stroke-width="1.5" fill="none">
+            <line x1="120" y1="120" x2="420" y2="260" />
+            <line x1="420" y1="260" x2="780" y2="180" />
+            <line x1="780" y1="180" x2="1050" y2="340" />
+            <line x1="420" y1="260" x2="540" y2="470" />
+            <line x1="780" y1="180" x2="880" y2="460" />
+            <line x1="200" y1="420" x2="420" y2="260" />
+          </g>
+          <g class="bg-nodes">
+            <circle cx="120" cy="120" r="5" class="pulse-node" />
+            <circle cx="420" cy="260" r="7" class="pulse-node delay-1" />
+            <circle cx="780" cy="180" r="6" class="pulse-node delay-2" />
+            <circle cx="1050" cy="340" r="5" class="pulse-node" />
+            <circle cx="540" cy="470" r="5" class="pulse-node delay-1" />
+            <circle cx="880" cy="460" r="5" class="pulse-node delay-2" />
+            <circle cx="200" cy="420" r="4" class="pulse-node" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">Computer Networks Mini-Project</div>
+        <h1>Frame Relay WAN Configuration</h1>
+        <p class="hero-subtitle">Understanding Layer 2 WAN Switching Using PVCs and DLCIs</p>
+        <p class="hero-intro">
+          Frame Relay is a packet-switched Layer 2 Wide Area Network (WAN) technology that connects multiple branch offices to a central headquarters through a shared carrier cloud using Permanent Virtual Circuits (PVCs).
+        </p>
+
+        <div class="tech-tags" aria-label="Project Technologies">
+          <span class="tag">Computer Networks</span>
+          <span class="tag">Frame Relay</span>
+          <span class="tag">WAN</span>
+          <span class="tag">PVC</span>
+          <span class="tag">DLCI</span>
+          <span class="tag">Cisco IOS</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#concepts" class="btn btn-primary">Explore Concepts</a>
+          <a href="#topology" class="btn btn-secondary">View Network Topology</a>
+          <a href="#cli" class="btn btn-outline">Explore CLI Configuration</a>
+          <a href="#quiz" class="btn btn-outline">Take the Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Networking Concepts -->
+    <section class="section" id="concepts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Foundations</span>
+          <h2>Core Networking Concepts</h2>
+          <p>Click <strong>Learn More</strong> on any card to explore how Frame Relay operates at Layer 2.</p>
+        </div>
+
+        <div class="concepts-grid" id="conceptsGrid">
+          <!-- Concept 1 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="8" height="6" rx="1"/><rect x="14" y="14" width="8" height="6" rx="1"/><path d="M10 7h4v10"/></svg>
+            </div>
+            <h3>1. DTE and DCE</h3>
+            <p class="concept-summary">
+              <strong>DTE</strong> (Data Terminal Equipment) is the customer router, while <strong>DCE</strong> (Data Circuit-terminating Equipment) is the service provider's Frame Relay switch that provides clocking.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> Your HQ Cisco router is the DTE; the ISP's Frame Relay switch port it plugs into is the DCE.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>In a lab or simulation where two routers connect back-to-back, one router interface must be configured as DCE using <code>frame-relay intf-type dce</code> and supply the <code>clock rate</code>. In real-world WANs, the carrier's switch always acts as the DCE.</p>
+            </div>
+          </article>
+
+          <!-- Concept 2 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>2. DLCI (Data-Link Connection Identifier)</h3>
+            <p class="concept-summary">
+              A 10-bit Layer 2 address that identifies a specific virtual circuit between a router and the Frame Relay switch. <strong>DLCIs are locally significant</strong> and may differ at opposite ends of a PVC.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> HQ uses DLCI <code>102</code> to reach Branch-1, while Branch-1 uses DLCI <code>201</code> to reach HQ on the same PVC.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>Because DLCIs only have local significance on a single serial link, the Frame Relay switch maintains a switching table that maps incoming DLCI <code>102</code> on HQ's port to outgoing DLCI <code>201</code> on Branch-1's port.</p>
+            </div>
+          </article>
+
+          <!-- Concept 3 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>3. LMI (Local Management Interface)</h3>
+            <p class="concept-summary">
+              A signaling protocol between the DTE router and DCE switch that provides <strong>status information</strong> about the Frame Relay connection and whether PVCs are active or inactive.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> If Branch-1's link goes down, LMI notifies HQ that PVC 102 is <code>INACTIVE</code>.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>Common LMI types are <code>cisco</code>, <code>ansi</code>, and <code>q933a</code>. Modern Cisco IOS auto-senses the LMI type from the switch. LMI keepalives are exchanged every 10 seconds by default.</p>
+            </div>
+          </article>
+
+          <!-- Concept 4 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            </div>
+            <h3>4. Inverse ARP</h3>
+            <p class="concept-summary">
+              Automatically discovers the Layer 3 IP address of the remote router at the other end of a PVC, mapping it to the local DLCI without manual configuration.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> HQ learns that DLCI <code>102</code> reaches <code>192.168.12.2</code> automatically via Inverse ARP.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>On multipoint interfaces, Inverse ARP builds dynamic Frame Relay maps. On point-to-point subinterfaces, only one remote router exists per PVC, so IP-to-DLCI mapping is unambiguous.</p>
+            </div>
+          </article>
+
+          <!-- Concept 5 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+            </div>
+            <h3>5. Frame Relay Encapsulation</h3>
+            <p class="concept-summary">
+              Wraps Layer 3 packets into Layer 2 Frame Relay frames. Two formats exist: <strong>Cisco</strong> (proprietary, default on Cisco routers) and <strong>IETF</strong> (open standard for multi-vendor links).
+            </p>
+            <p class="concept-example"><strong>Example:</strong> Connecting a Cisco router to a Juniper router requires <code>encapsulation frame-relay ietf</code>.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>Both ends of a Frame Relay link must use the same encapsulation type. If one side uses Cisco and the other uses IETF, Layer 2 frames will be dropped.</p>
+            </div>
+          </article>
+
+          <!-- Concept 6 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
+            <h3>6. PVC (Permanent Virtual Circuit)</h3>
+            <p class="concept-summary">
+              A pre-configured logical path through the Frame Relay cloud between two routers, always ready to carry data without call setup or teardown.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> HQ maintains two PVCs: one to Branch-1 (102↔201) and one to Branch-2 (103↔301).</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>PVCs share the physical carrier bandwidth statistically, making Frame Relay much more cost-effective than dedicated leased lines for connecting multiple branches.</p>
+            </div>
+          </article>
+
+          <!-- Concept 7 -->
+          <article class="concept-card">
+            <div class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </div>
+            <h3>7. Frame Relay Switching</h3>
+            <p class="concept-summary">
+              The process where a Frame Relay switch reads the incoming DLCI on a frame, looks up its switching table, swaps the DLCI, and forwards the frame out the destination port.
+            </p>
+            <p class="concept-example"><strong>Example:</strong> Switch receives DLCI <code>102</code> on <code>S0/0</code> and forwards it as DLCI <code>201</code> on <code>S0/1</code>.</p>
+            <button class="learn-more-btn" aria-expanded="false">Learn More</button>
+            <div class="concept-details" hidden>
+              <p>Frame Relay switching happens entirely at Layer 2 without inspecting IP headers, which keeps latency low across the WAN cloud.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Network Topology and PVC Simulator -->
+    <section class="section section-alt" id="topology">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Lab</span>
+          <h2>Hub-and-Spoke Topology &amp; PVC Simulator</h2>
+          <p>Test packet forwarding across PVCs or simulate a link failure to observe how LMI and PVC states react.</p>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- SVG Topology Canvas -->
+          <div class="topology-card">
+            <div class="topology-legend" aria-label="Connection Status Legend">
+              <span class="legend-item"><span class="dot dot-green"></span>PVC Active</span>
+              <span class="legend-item"><span class="dot dot-red"></span>PVC Inactive</span>
+              <span class="legend-item"><span class="dot dot-cyan"></span>Packet Traveling</span>
+              <span class="legend-item"><span class="dot dot-gray"></span>Idle</span>
+            </div>
+
+            <svg id="topologySvg" class="topology-svg" viewBox="0 0 800 430" role="img" aria-label="Hub-and-Spoke Frame Relay WAN Topology">
+              <!-- PVC 1: HQ <-> Cloud <-> Branch-1 -->
+              <path id="pvc1Path" d="M 155 215 L 400 215 L 645 105" class="pvc-link active" fill="none" />
+              <!-- PVC 2: HQ <-> Cloud <-> Branch-2 -->
+              <path id="pvc2Path" d="M 155 215 L 400 215 L 645 325" class="pvc-link active" fill="none" />
+
+              <!-- Animated Packet -->
+              <circle id="packetDot" cx="155" cy="215" r="9" class="packet-dot" visibility="hidden" />
+
+              <!-- HQ Router -->
+              <g class="node-group" transform="translate(95, 215)">
+                <rect x="-55" y="-36" width="110" height="72" rx="12" class="router-box" />
+                <text x="0" y="-6" class="node-title">HQ Router</text>
+                <text x="0" y="14" class="node-sub">Hub (DTE)</text>
+              </g>
+              <!-- HQ DLCI Labels -->
+              <rect x="170" y="176" width="84" height="22" rx="5" class="dlci-badge" />
+              <text x="212" y="191" class="dlci-text">DLCI 102</text>
+              <rect x="170" y="232" width="84" height="22" rx="5" class="dlci-badge" />
+              <text x="212" y="247" class="dlci-text">DLCI 103</text>
+
+              <!-- Frame Relay Cloud / Switch -->
+              <g class="node-group" transform="translate(400, 215)">
+                <path d="M-78,12 C-92,-16 -66,-44 -36,-38 C-24,-62 22,-62 36,-38 C68,-44 92,-16 78,12 C90,36 62,54 34,46 C18,60 -18,60 -34,46 C-62,54 -90,36 -78,12 Z" class="cloud-shape" />
+                <text x="0" y="-4" class="node-title">Frame Relay</text>
+                <text x="0" y="15" class="node-sub">Cloud / Switch (DCE)</text>
+              </g>
+
+              <!-- Branch-1 Router -->
+              <g class="node-group" transform="translate(690, 105)">
+                <rect x="-55" y="-36" width="110" height="72" rx="12" class="router-box" />
+                <text x="0" y="-6" class="node-title">Branch-1</text>
+                <text x="0" y="14" class="node-sub">192.168.12.2</text>
+              </g>
+              <!-- Branch-1 DLCI Label -->
+              <rect x="535" y="94" width="84" height="22" rx="5" class="dlci-badge" />
+              <text x="577" y="109" class="dlci-text">DLCI 201</text>
+
+              <!-- Branch-2 Router -->
+              <g class="node-group" transform="translate(690, 325)">
+                <rect x="-55" y="-36" width="110" height="72" rx="12" class="router-box" />
+                <text x="0" y="-6" class="node-title">Branch-2</text>
+                <text x="0" y="14" class="node-sub">192.168.13.2</text>
+              </g>
+              <!-- Branch-2 DLCI Label -->
+              <rect x="535" y="314" width="84" height="22" rx="5" class="dlci-badge" />
+              <text x="577" y="329" class="dlci-text">DLCI 301</text>
+            </svg>
+          </div>
+
+          <!-- Simulator Controls & Output -->
+          <div class="simulator-controls">
+            <div class="control-panel">
+              <h3>Packet Simulation</h3>
+              <div class="btn-stack">
+                <button id="pingBranch1Btn" class="btn btn-primary">Simulate Ping: HQ to Branch-1</button>
+                <button id="pingBranch2Btn" class="btn btn-secondary">Simulate Ping: HQ to Branch-2</button>
+              </div>
+            </div>
+
+            <div class="control-panel">
+              <h3>PVC Link Failure Control</h3>
+              <label for="pvcSelect" class="sr-only">Select PVC</label>
+              <select id="pvcSelect" class="select-input">
+                <option value="pvc1">PVC 1: HQ (102) ↔ Branch-1 (201)</option>
+                <option value="pvc2">PVC 2: HQ (103) ↔ Branch-2 (301)</option>
+              </select>
+              <div class="btn-row">
+                <button id="failPvcBtn" class="btn btn-danger">Simulate PVC Link Failure</button>
+                <button id="restorePvcBtn" class="btn btn-outline">Restore PVC</button>
+              </div>
+            </div>
+
+            <div class="sim-output" id="simOutput" aria-live="polite">
+              <div class="sim-output-header">Simulation Log</div>
+              <p class="sim-status-line"><strong>Status:</strong> Ready. Both PVCs are <span class="badge-active">ACTIVE</span>.</p>
+              <ul class="sim-metrics" id="simMetrics">
+                <li>Packet Sent: —</li>
+                <li>Packet Received: —</li>
+                <li>Simulated Response Time: —</li>
+                <li>Connection Status: Active</li>
+              </ul>
+              <p class="sim-disclaimer">Note: This is a visual educational simulation. No real ICMP packets are transmitted and no physical Cisco router is connected.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect to Other Systems (Real-Time LAN Communication) -->
+    <section class="section" id="connect">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Real-Time LAN</span>
+          <h2>Connect to Other Systems</h2>
+          <p>Communicate in real time with other computers on the same Wi-Fi or LAN using Express &amp; Socket.IO over TCP/IP.</p>
+        </div>
+
+        <div class="lan-grid">
+          <!-- Left Column: Connection Controls & Network Info -->
+          <div class="lan-sidebar">
+            <div class="control-panel">
+              <h3>Room Connection</h3>
+              <div class="form-group">
+                <label for="systemNameInput">System Name</label>
+                <input type="text" id="systemNameInput" class="text-input" placeholder="e.g. HQ-System" maxlength="32" />
+              </div>
+              <div class="form-group">
+                <label for="roomIdInput">Room ID</label>
+                <input type="text" id="roomIdInput" class="text-input" placeholder="e.g. FR-WAN-101" maxlength="32" />
+              </div>
+              <div class="btn-row">
+                <button id="connectBtn" class="btn btn-primary">Connect</button>
+                <button id="disconnectBtn" class="btn btn-danger" disabled>Disconnect</button>
+              </div>
+            </div>
+
+            <div class="control-panel terminal-panel">
+              <h3>Network Information</h3>
+              <ul class="net-info-list">
+                <li><span>Connection Status:</span> <strong id="connStatus" class="badge-inactive">Disconnected</strong></li>
+                <li><span>Server Address:</span> <code id="serverAddress">—</code></li>
+                <li><span>Connected Systems:</span> <strong id="connectedCount">0</strong></li>
+                <li><span>Current Room ID:</span> <code id="currentRoom">None</code></li>
+                <li><span>Connection Type:</span> <strong>Local Network (TCP/IP)</strong></li>
+                <li><span>Delivery Status:</span> <strong id="deliveryStatus">Idle</strong></li>
+              </ul>
+              <p class="sim-disclaimer">
+                Real messages travel over your local Wi-Fi/LAN via Socket.IO (TCP/IP). The Frame Relay topology above animates visually for educational illustration only.
+              </p>
+            </div>
+
+            <div class="control-panel">
+              <h3>Connected Computers (<span id="systemsListCount">0</span>)</h3>
+              <ul id="connectedSystemsList" class="systems-list">
+                <li class="empty-state">Not connected to any room.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Real-Time Chat Window -->
+          <div class="lan-chat-card">
+            <div class="chat-header">
+              <span>Live LAN Chat</span>
+              <span id="chatRoomBadge" class="tag">Room: —</span>
+            </div>
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+              <div class="chat-system-msg">Enter a System Name and Room ID, then click Connect to start chatting.</div>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+              <label for="chatInput" class="sr-only">Message</label>
+              <input type="text" id="chatInput" class="text-input" placeholder="Type a message..." disabled autocomplete="off" />
+              <button type="submit" id="sendMsgBtn" class="btn btn-secondary" disabled>Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI Configuration Explorer -->
+    <section class="section" id="cli">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Cisco IOS</span>
+          <h2>CLI Configuration Explorer</h2>
+          <p>Illustrative Cisco IOS examples for configuring the Frame Relay switch, Hub (HQ), Spokes (Branch-1 &amp; Branch-2), and verification commands.</p>
+        </div>
+
+        <div class="cli-explorer">
+          <div class="cli-tabs" role="tablist" aria-label="Cisco IOS Configuration Tabs">
+            <button class="cli-tab active" role="tab" aria-selected="true" data-tab="switch">Frame Relay Switch</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="hq">HQ Router</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="branch1">Branch-1 Router</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="branch2">Branch-2 Router</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="verify">Verification Commands</button>
+          </div>
+
+          <div class="cli-window">
+            <div class="cli-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="cli-filename" id="cliTitle">FR-Switch(config)#</span>
+              <button class="copy-btn" id="copyCliBtn" aria-label="Copy CLI code">Copy Code</button>
+            </div>
+
+            <pre class="cli-code" id="cliCodeBlock"><code></code></pre>
+            <div class="cli-explanation" id="cliExplanation"></div>
+          </div>
+          <p class="cli-note">Disclaimer: These are illustrative Cisco IOS examples for educational purposes and may require adjustments for specific router models or IOS versions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IP Addressing and DLCI Reference Table -->
+    <section class="section section-alt" id="addressing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Reference</span>
+          <h2>IP Addressing &amp; DLCI Mapping</h2>
+          <p>Consistent addressing plan and PVC DLCI assignments used across the topology and CLI configurations.</p>
+        </div>
+
+        <div class="tables-grid">
+          <div class="table-card">
+            <h3>IP Addressing Plan</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Interface</th>
+                    <th>IP Address</th>
+                    <th>Subnet Mask</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HQ</td>
+                    <td><code>S0/0.1</code></td>
+                    <td><code>192.168.12.1</code></td>
+                    <td><code>255.255.255.0</code></td>
+                  </tr>
+                  <tr>
+                    <td>Branch-1</td>
+                    <td><code>S0/0.1</code></td>
+                    <td><code>192.168.12.2</code></td>
+                    <td><code>255.255.255.0</code></td>
+                  </tr>
+                  <tr>
+                    <td>HQ</td>
+                    <td><code>S0/0.2</code></td>
+                    <td><code>192.168.13.1</code></td>
+                    <td><code>255.255.255.0</code></td>
+                  </tr>
+                  <tr>
+                    <td>Branch-2</td>
+                    <td><code>S0/0.1</code></td>
+                    <td><code>192.168.13.2</code></td>
+                    <td><code>255.255.255.0</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <h3>DLCI Mapping Table</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PVC</th>
+                    <th>HQ DLCI</th>
+                    <th>Branch DLCI</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HQ–Branch-1</td>
+                    <td><code>102</code></td>
+                    <td><code>201</code></td>
+                    <td><span id="tablePvc1Status" class="badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>HQ–Branch-2</td>
+                    <td><code>103</code></td>
+                    <td><code>301</code></td>
+                    <td><span id="tablePvc2Status" class="badge-active">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              <strong>Local Significance:</strong> DLCI values are locally significant to each router-to-switch link and do not need to be identical at both ends of a PVC.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Quiz -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Knowledge Check</span>
+          <h2>Quick Frame Relay Quiz</h2>
+          <p>Test your understanding of DTE/DCE, DLCIs, LMI, Inverse ARP, and PVCs.</p>
+        </div>
+
+        <div class="quiz-container" id="quizContainer">
+          <div class="quiz-progress">
+            <span id="quizProgressText">Question 1 of 5</span>
+            <span id="quizScoreText">Score: 0 / 5</span>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Information Section -->
+    <section class="section section-alt" id="project-info">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About</span>
+          <h2>Project Overview</h2>
+          <p>Computer Networks Mini-Project documentation and learning outcomes.</p>
+        </div>
+
+        <div class="project-grid">
+          <div class="info-card">
+            <h3>Project Objective</h3>
+            <p>To demonstrate how Frame Relay provides cost-effective Layer 2 WAN connectivity between a central Hub (HQ) and multiple remote Spokes (Branch-1 and Branch-2) using Permanent Virtual Circuits (PVCs) and Data-Link Connection Identifiers (DLCIs).</p>
+          </div>
+          <div class="info-card">
+            <h3>Problem Statement</h3>
+            <p>Connecting multiple branch offices with dedicated point-to-point leased lines is expensive and hard to scale. Frame Relay solves this by multiplexing multiple logical PVCs over a single physical serial interface into a shared WAN cloud.</p>
+          </div>
+          <div class="info-card">
+            <h3>Technologies Used</h3>
+            <ul>
+              <li>HTML5 Semantic Structure</li>
+              <li>CSS3 Cyber-Tech Theme &amp; Responsive Grid</li>
+              <li>Vanilla JavaScript (SVG Simulation, CLI Tabs, Quiz)</li>
+              <li>Cisco IOS Frame Relay Concepts</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Key Features &amp; Learning Outcomes</h3>
+            <ul>
+              <li>Interactive Hub-and-Spoke PVC &amp; Link Failure Simulator</li>
+              <li>Syntax-highlighted Cisco IOS CLI Explorer with Copy</li>
+              <li>Understanding DTE/DCE, local DLCI significance, LMI, and Inverse ARP</li>
+              <li>Hands-on verification commands and self-assessment quiz</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p class="footer-title">Frame Relay WAN Configuration</p>
+        <p class="footer-sub">Computer Networks Mini-Project &bull; Educational &amp; Interactive Showcase</p>
+        <p class="footer-disclaimer">Educational Disclaimer: All topologies, packet animations, and Cisco IOS configurations are simulated for academic learning.</p>
+      </div>
+      <a href="#top" class="btn btn-outline back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
